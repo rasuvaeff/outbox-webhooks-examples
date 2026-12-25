@@ -1,0 +1,7 @@
+/*/vendor/
+/*/composer.lock
+/plain/var/*
+!/plain/var/.gitkeep
+/symfony/var/*
+!/symfony/var/.gitkeep
+/laravel/database/*.sqlite
