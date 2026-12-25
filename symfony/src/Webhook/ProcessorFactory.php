@@ -9,7 +9,7 @@ use Rasuvaeff\Outbox\Processor;
 use Rasuvaeff\Outbox\PublisherInterface;
 use Rasuvaeff\Outbox\RetryPolicy;
 use Rasuvaeff\Outbox\StorageInterface;
-use Rasuvaeff\OutboxWebhooksBridge\ConfigWebhookEndpointProvider;
+use Rasuvaeff\OutboxWebhooksBridge\WebhookEndpointProvider;
 
 final readonly class ProcessorFactory
 {
@@ -17,7 +17,7 @@ final readonly class ProcessorFactory
         StorageInterface $storage,
         PublisherInterface $publisher,
         ClockInterface $clock,
-        ConfigWebhookEndpointProvider $endpoints,
+        WebhookEndpointProvider $endpoints,
         int $retryDelaySeconds,
     ): Processor {
         return new Processor(

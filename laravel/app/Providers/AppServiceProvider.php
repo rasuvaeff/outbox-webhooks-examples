@@ -21,6 +21,7 @@ use Rasuvaeff\Outbox\StorageInterface;
 use Rasuvaeff\OutboxPdo\PdoOutboxStorage;
 use Rasuvaeff\OutboxWebhooksBridge\ConfigWebhookEndpointProvider;
 use Rasuvaeff\OutboxWebhooksBridge\OutboxWebhookPublisher;
+use Rasuvaeff\OutboxWebhooksBridge\WebhookEndpointProvider;
 use Rasuvaeff\Webhooks\StandardWebhooksSigner;
 use Rasuvaeff\Webhooks\WebhookDeliveryStorage;
 use Rasuvaeff\Webhooks\WebhookEndpoint;
@@ -60,7 +61,7 @@ final class AppServiceProvider extends ServiceProvider
 
         // Who receives which event. A real application implements
         // `WebhookEndpointProvider` over the table where partners register.
-        $this->app->singleton(ConfigWebhookEndpointProvider::class, static fn(Application $app): ConfigWebhookEndpointProvider => new ConfigWebhookEndpointProvider(map: [
+        $this->app->singleton(WebhookEndpointProvider::class, static fn(Application $app): ConfigWebhookEndpointProvider => new ConfigWebhookEndpointProvider(map: [
             PlaceOrder::EVENT => [
                 // allowPrivateNetwork: the demo receiver listens on 127.0.0.1;
                 // leave it off for endpoints registered by other people
@@ -74,7 +75,7 @@ final class AppServiceProvider extends ServiceProvider
 
         // The bridge: the outbox worker delivers webhooks.
         $this->app->scoped(Processor::class, static function (Application $app): Processor {
-            $endpoints = $app->make(ConfigWebhookEndpointProvider::class);
+            $endpoints = $app->make(WebhookEndpointProvider::class);
             $clock = $app->make(ClockInterface::class);
             $http = new HttpFactory();
 

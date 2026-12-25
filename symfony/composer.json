@@ -12,7 +12,7 @@
         "psr/http-client": "^1.0",
         "rasuvaeff/outbox": "^0.1",
         "rasuvaeff/outbox-pdo": "^0.1.1",
-        "rasuvaeff/outbox-webhooks-bridge": "^0.1",
+        "rasuvaeff/outbox-webhooks-bridge": "^0.2",
         "rasuvaeff/webhooks": "^0.1.1",
         "rasuvaeff/webhooks-pdo": "^0.1",
         "symfony/clock": "^7.2",
