@@ -7,11 +7,11 @@
         "php": "8.3 - 8.6",
         "ext-pdo_sqlite": "*",
         "laravel/framework": "^12.0",
-        "rasuvaeff/outbox": "^0.1",
-        "rasuvaeff/outbox-pdo": "^0.1.1",
-        "rasuvaeff/outbox-webhooks-bridge": "^0.2",
-        "rasuvaeff/webhooks": "^0.1.1",
-        "rasuvaeff/webhooks-pdo": "^0.1"
+        "rasuvaeff/outbox": "^1.0",
+        "rasuvaeff/outbox-pdo": "^0.2",
+        "rasuvaeff/outbox-webhooks-bridge": "^0.3",
+        "rasuvaeff/webhooks": "^1.0",
+        "rasuvaeff/webhooks-pdo": "^0.2"
     },
     "autoload": {
         "psr-4": {

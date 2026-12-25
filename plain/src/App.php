@@ -53,7 +53,7 @@ final readonly class App
 
         // requireTransaction: a record() outside a transaction throws instead
         // of silently losing the guarantee this pattern exists for
-        $this->outboxStorage = new PdoOutboxStorage(pdo: $pdo, clock: $clock, requireTransaction: true);
+        $this->outboxStorage = new PdoOutboxStorage(pdo: $pdo, requireTransaction: true);
         $this->outbox = new Outbox($this->outboxStorage, $clock);
         $this->deliveries = new PdoWebhookDeliveryStorage($pdo);
 

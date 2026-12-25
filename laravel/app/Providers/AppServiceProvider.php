@@ -45,7 +45,6 @@ final class AppServiceProvider extends ServiceProvider
         // not keep a storage built on the old one.
         $this->app->scoped(StorageInterface::class, static fn(Application $app): PdoOutboxStorage => new PdoOutboxStorage(
             pdo: $app->make(ConnectionInterface::class)->getPdo(),
-            clock: $app->make(ClockInterface::class),
             // a record() outside a transaction throws instead of silently losing the guarantee
             requireTransaction: true,
         ));

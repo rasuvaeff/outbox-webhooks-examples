@@ -6,8 +6,8 @@
     "require": {
         "php": "8.3 - 8.6",
         "ext-pdo_sqlite": "*",
-        "rasuvaeff/webhooks": "^0.1.1",
-        "rasuvaeff/webhooks-pdo": "^0.1"
+        "rasuvaeff/webhooks": "^1.0",
+        "rasuvaeff/webhooks-pdo": "^0.2"
     },
     "config": {
         "sort-packages": true
